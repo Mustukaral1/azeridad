@@ -5,15 +5,25 @@ const WHATSAPP = "994553256789";         // wa.me üçün, + işarəsiz
 
 const LANGS = ["az", "ru", "en"];
 const STORE_KEY = "azeridad-lang";
-let currentLang = "az";
+// Səhifənin dili ünvandan gəlir: / = az, /ru/ = ru, /en/ = en (tools/build.mjs yaradır)
+let currentLang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : "az";
 let openProduct = null; // { cat, item } pəncərədə açıq olan məhsul
 
-function pickLanguage() {
+const prefix = (l) => (l === "az" ? "" : "/" + l);
+const productUrl = (l, id) => `${prefix(l)}/mehsul/${id}/`;
+const catUrl = (l, c) => `${prefix(l)}/${c}/`;
+const asset = (p) => (p.startsWith("/") ? p : "/" + p);
+
+function savedLanguage() {
   try {
     const saved = localStorage.getItem(STORE_KEY);
     if (LANGS.includes(saved)) return saved;
   } catch (e) { /* localStorage bağlı ola bilər */ }
-  // Cihazın dili: az/tr → az, ru → ru, en → en; heç biri tapılmasa az
+  return null;
+}
+
+// Cihazın dili: az/tr → az, ru → ru, en → en; heç biri tapılmasa az
+function deviceLanguage() {
   const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
   for (const l of prefs) {
     const code = l.toLowerCase().slice(0, 2);
@@ -29,9 +39,9 @@ function fill(template, values) {
 }
 
 // Şəkil varsa foto, yoxsa məhsulun rəngində çəkilmiş banka
-function mediaHTML(item, loading, src = item.img) {
+function mediaHTML(item, loading, src = item.img, alt = "") {
   return src
-    ? `<img src="${src}" alt="" width="800" height="800" loading="${loading}" decoding="async">`
+    ? `<img src="${asset(src)}" alt="${alt.replace(/"/g, "&quot;")}" width="800" height="800" loading="${loading}" decoding="async">`
     : `<svg viewBox="0 0 120 156" style="--jam:${item.color}" aria-hidden="true"><use href="#jar"/></svg>`;
 }
 
@@ -106,7 +116,10 @@ function renderCatalog(lang) {
     head.className = "cat-head";
     const h3 = document.createElement("h3");
     h3.id = `cat-${cat.id}-title`;
-    h3.textContent = cat.name[lang];
+    const catLink = document.createElement("a");
+    catLink.href = catUrl(lang, cat.id);
+    catLink.textContent = cat.name[lang];
+    h3.append(catLink);
     const count = document.createElement("span");
     count.textContent = fill(t.itemsCount, { n: cat.items.length });
     head.append(h3, count);
@@ -117,17 +130,17 @@ function renderCatalog(lang) {
       const [name, desc] = item[lang];
       const li = document.createElement("li");
       li.dataset.search = norm([item.az[0], item.ru[0], item.en[0], cat.name.az, cat.name.ru, cat.name.en].join(" "));
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const btn = document.createElement("a");
       btn.className = "product-card";
+      btn.href = productUrl(lang, item.id);
+      btn.dataset.id = item.id;
       btn.innerHTML = `
-        <span class="product-media">${mediaHTML(item, "lazy", cardSrc(item))}</span>
+        <span class="product-media">${mediaHTML(item, "lazy", cardSrc(item), name)}</span>
         <span class="product-name"></span>
         <span class="product-desc"></span>
         <span class="product-size"></span>${item.vedre ? '<span class="product-extra"></span>' : ""}`;
       btn.querySelector(".product-name").textContent = name;
       btn.querySelector(".product-desc").textContent = desc;
-      btn.addEventListener("click", () => openDialog(cat, item));
       li.append(btn);
       list.append(li);
     }
@@ -150,7 +163,7 @@ function applyView() {
       const media = li.querySelector(".product-media");
       const src = cardSrc(item);
       const img = media.querySelector("img");
-      if (img && src && img.getAttribute("src") !== src) img.src = src;
+      if (img && src && img.getAttribute("src") !== asset(src)) img.src = asset(src);
       li.querySelector(".product-size").textContent =
         viewSize === "v" && item.vedre ? fill(t.vedreCard, { list: item.vedre.map(x => locKg(x.kg)).join(" / ") })
         : viewSize === "3" ? fill(t.size3, { kg: balonKg(cat) }) : t.size1;
@@ -185,26 +198,44 @@ document.querySelector("[data-search]")?.addEventListener("input", e => { query 
 
 // ---- Məhsul pəncərəsi ----
 const dialog = document.getElementById("product");
+// Məhsul səhifəsi (/mehsul/<id>/): eyni çəki seçimi və WhatsApp linki
+const productPage = document.querySelector("[data-product-page]");
+let pageProduct = null;
 
-function selectedSize() {
-  const checked = dialog.querySelector('input[name="size"]:checked');
+function findProduct(id) {
+  for (const cat of window.CATALOG) {
+    const item = cat.items.find(i => i.id === id);
+    if (item) return { cat, item };
+  }
+  return null;
+}
+
+function selectedSize(root = dialog) {
+  const checked = root.querySelector('[data-sizes] input:checked');
   return checked ? checked.value : "1";
 }
 
 function updateDialog() {
-  if (!openProduct) return;
+  if (openProduct) updateProductUI(dialog, openProduct, "size");
+  if (pageProduct) updateProductUI(productPage, pageProduct, "size-page");
+}
+
+function updateProductUI(root, prod, radioName) {
+  const isDialog = root === dialog;
+  const selectedSize = () => { const c = root.querySelector('[data-sizes] input:checked'); return c ? c.value : "1"; };
   const t = window.I18N[currentLang];
-  const { cat, item } = openProduct;
+  const { cat, item } = prod;
   const [name, desc] = item[currentLang];
-  const media = dialog.querySelector("[data-dialog-media]");
+  const media = root.querySelector("[data-dialog-media]");
   // Balon seçiləndə, varsa balon şəkli göstərilir
   const opts = sizeOptions(cat, item, t);
-  const box = dialog.querySelector("[data-sizes]");
+  const box = root.querySelector("[data-sizes]");
   const keep = selectedSize();
   if (box.dataset.item !== item.id + "|" + currentLang) {
     box.replaceChildren(...opts.map(o => {
       const label = document.createElement("label");
-      label.innerHTML = `<input type="radio" name="size"> <span></span>`;
+      label.innerHTML = `<input type="radio"> <span></span>`;
+      label.querySelector("input").name = radioName;
       label.querySelector("input").value = o.v;
       label.querySelector("span").textContent = o.label;
       if (o.note) { const sm = document.createElement("small"); sm.textContent = o.note; label.querySelector("span").append(sm); }
@@ -217,16 +248,20 @@ function updateDialog() {
   const cur = opts.find(o => o.v === selectedSize()) || opts[0];
   const src = cur.img;
   const key = item.id + "|" + src;
-  if (media.dataset.item !== key) {
-    media.innerHTML = mediaHTML(item, "eager", src);
+  if (media.dataset.item !== key && (isDialog || media.querySelector("img")?.getAttribute("src") !== asset(src || ""))) {
+    media.innerHTML = mediaHTML(item, "eager", src, name);
     media.dataset.item = key;
   }
-  dialog.querySelector("[data-dialog-cat]").textContent = cat.name[currentLang];
-  dialog.querySelector("[data-dialog-name]").textContent = name;
-  dialog.querySelector("[data-dialog-desc]").textContent = desc;
+  if (isDialog) {
+    dialog.querySelector("[data-dialog-cat]").textContent = cat.name[currentLang];
+    dialog.querySelector("[data-dialog-name]").textContent = name;
+    dialog.querySelector("[data-dialog-desc]").textContent = desc;
+    const more = dialog.querySelector("[data-dialog-more]");
+    if (more) more.href = productUrl(currentLang, item.id);
+  }
   const size = cur.label;
   const msg = fill(t.orderMsg, { name, cat: cat.name[currentLang], size });
-  dialog.querySelector("[data-dialog-wa]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  root.querySelector("[data-dialog-wa]").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
 function openDialog(cat, item) {
@@ -239,6 +274,20 @@ function openDialog(cat, item) {
 }
 
 dialog.addEventListener("change", updateDialog);
+if (productPage) {
+  pageProduct = findProduct(productPage.dataset.productPage);
+  productPage.addEventListener("change", updateDialog);
+}
+
+// Məhsul kartı: adi basış pəncərəni açır; yeni tabda açmaq (Ctrl/orta düymə) səhifəyə aparır
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a.product-card[data-id]");
+  if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const prod = findProduct(a.dataset.id);
+  if (!prod) return;
+  e.preventDefault();
+  openDialog(prod.cat, prod.item);
+});
 dialog.addEventListener("close", () => { dialog.returnValue = ""; });
 
 // closedby="any" dəstəklənməyən brauzerlərdə (Safari) kənara basanda bağlansın
@@ -256,7 +305,6 @@ function applyLanguage(lang) {
   currentLang = lang;
   const t = window.I18N[lang];
   document.documentElement.lang = lang;
-  document.title = t.pageTitle;
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
@@ -306,12 +354,22 @@ function setupContacts() {
   }, 12000);
 })();
 setupContacts();
-applyLanguage(pickLanguage());
 
+// İlk dəfə ana səhifəyə gələndə cihazın dilinə uyğun səhifəyə keçir (axtarış robotlarında yox)
+(function autoLanguage() {
+  if (location.pathname !== "/" || /bot|crawl|spider|slurp|google|bing|yandex|lighthouse/i.test(navigator.userAgent)) return;
+  const want = savedLanguage() || deviceLanguage();
+  if (want !== "az" && LANGS.includes(want)) location.replace(prefix(want) + "/" + location.hash);
+})();
+
+applyLanguage(currentLang);
+
+// Dil düymələri: bu səhifənin seçilmiş dildəki ünvanına keçir
 document.querySelectorAll("[data-lang]").forEach(btn => {
   btn.addEventListener("click", () => {
     const lang = btn.dataset.lang;
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
-    applyLanguage(lang);
+    if (lang === currentLang) return;
+    location.href = (btn.dataset.href || prefix(lang) + "/") + location.hash;
   });
 });

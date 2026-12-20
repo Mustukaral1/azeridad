@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="theme-color" content="#1f9d48">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+<!--SEO-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/products.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <!-- Bankanın şəkli: bütün səhifədə təkrar istifadə olunur -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="jar-body">
+        <path d="M22 40 Q22 34 28 34 H92 Q98 34 98 40 V138 Q98 150 86 150 H34 Q22 150 22 138 Z"/>
+      </clipPath>
+    </defs>
+    <symbol id="jar" viewBox="0 0 120 156">
+      <!-- şüşə -->
+      <path d="M22 40 Q22 34 28 34 H92 Q98 34 98 40 V138 Q98 150 86 150 H34 Q22 150 22 138 Z" fill="#ffffff" fill-opacity=".55" stroke="var(--glass-line, #c9d6cc)" stroke-width="2"/>
+      <!-- mürəbbə -->
+      <g clip-path="url(#jar-body)">
+        <rect class="jam" x="20" y="52" width="80" height="100" fill="var(--jam, #8e1b2b)"/>
+        <rect x="30" y="58" width="8" height="78" rx="4" fill="#fff" opacity=".22"/>
+      </g>
+      <!-- qapaq və parça -->
+      <rect x="26" y="22" width="68" height="14" rx="3" fill="var(--lid, #1f9d48)"/>
+      <path d="M16 26 Q60 6 104 26 L98 34 Q60 22 22 34 Z" fill="var(--cloth, #f2ede2)" stroke="var(--cloth-line, #d9d0bd)" stroke-width="1.5"/>
+      <path d="M18 31 Q60 18 102 31" fill="none" stroke="var(--lid, #1f9d48)" stroke-width="2.5"/>
+      <!-- etiket -->
+      <rect x="34" y="84" width="52" height="34" rx="3" fill="#fbfbf7"/>
+      <path d="M52 94 Q60 88 68 94 Q60 100 52 94 Z" fill="var(--lid, #1f9d48)"/>
+      <rect x="44" y="104" width="32" height="2.5" rx="1" fill="#2a3a2f" opacity=".55"/>
+      <rect x="49" y="110" width="22" height="2" rx="1" fill="#2a3a2f" opacity=".3"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">Məzmuna keç</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Azəri Dad">
+        <img src="/assets/logo-mark.svg" alt="" width="54" height="44">
+        <span class="brand-name">Azəri Dad</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Menyu" data-i18n-attr="aria-label:navLabel">
+        <a href="#products" data-i18n="navProducts">Məhsullar</a>
+        <a href="#about" data-i18n="navAbout">Haqqımızda</a>
+        <a href="#contact" data-i18n="navContact">Əlaqə</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Dil" data-i18n-attr="aria-label:langLabel">
+        <button type="button" data-lang="az" aria-pressed="true">AZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menyunu aç" data-i18n-attr="aria-label:menuOpen" data-menu-toggle>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn-call header-call" href="tel:+994553256789" data-phone>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span data-i18n="call">Zəng edin</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+<!--HOME-START-->
+    <section class="hero" id="top">
+      <img class="hero-bg" src="/assets/hero.webp" srcset="/assets/hero-sm.webp 900w, /assets/hero.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" fetchpriority="high">
+      <img class="hero-bg hero-bg-next" src="/assets/hero-alt.webp" srcset="/assets/hero-alt-sm.webp 900w, /assets/hero-alt.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" fetchpriority="low" decoding="async">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 data-i18n="heroTitle">2010-cu ildən ənənəvi dadların ünvanı</h1>
+          <p class="lead" data-i18n="heroLead">Azərbaycanın təbii meyvə və tərəvəzlərindən mürəbbə və turşular, topdan satış. Məhsulları seçin, zəng edin və ya WhatsApp-da yazın.</p>
+          <div class="hero-actions">
+            <a class="btn btn-call" href="tel:+994553256789" data-phone>
+              <span data-i18n="callUs">Zəng edib sifariş verin</span>
+            </a>
+            <a class="btn btn-outline-light" href="#products" data-i18n="seeProducts">Məhsullara baxın</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="products-title" data-i18n="productsTitle">Məhsullarımız</h2>
+          <p data-i18n="productsLead">Hər məhsul 1,2 kq-lıq bankada və balonda var: mürəbbə və cemlər 3,5 kq, turşular 3 kq. Həftəbəcər və qarışıq turşu vedrədə də var: 1,7 kq və 17 kq. Ətraflı baxmaq üçün məhsulun üzərinə basın.</p>
+        </div>
+        <!-- Kateqoriya keçidləri və məhsullar js/products.js-dən qurulur -->
+        <div class="catalog-tools">
+          <div class="cat-nav" role="group" aria-label="Kateqoriyalar" data-i18n-attr="aria-label:categoriesLabel" data-cat-nav></div>
+          <div class="tools-row">
+            <label class="search">
+              <span class="visually-hidden" data-i18n="searchLabel">Məhsul axtarın</span>
+              <input type="search" data-search placeholder="Məhsul axtarın…" data-i18n-attr="placeholder:searchPlaceholder" autocomplete="off">
+            </label>
+            <div class="view-toggle" role="group" aria-label="Çəki" data-i18n-attr="aria-label:viewLabel">
+              <button type="button" data-view="1" aria-pressed="true"><span class="long" data-i18n="viewBanka">1,2 kq banka</span><span class="short" data-i18n="viewBankaShort">Banka</span></button>
+              <button type="button" data-view="3" aria-pressed="false"><span class="long" data-i18n="viewBalon">Balon (3–3,5 kq)</span><span class="short" data-i18n="viewBalonShort">Balon</span></button>
+              <button type="button" data-view="v" aria-pressed="false"><span class="long" data-i18n="viewVedre">Vedrə (1,7 və 17 kq)</span><span class="short" data-i18n="viewVedreShort">Vedrə</span></button>
+            </div>
+          </div>
+        </div>
+        <div data-catalog></div>
+        <p class="no-results" data-no-results hidden data-i18n="noResults">Heç nə tapılmadı.</p>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <h2 id="about-title" data-i18n="aboutTitle">Ənənəvi reseptlər, təbii ləzzətlər</h2>
+          <p data-i18n="about1"></p>
+          <p data-i18n="about2"></p>
+          <p data-i18n="about3"></p>
+          <p class="motto" data-i18n="aboutMotto"></p>
+          <a class="factory-link" href="https://khachmazsharab.az" target="_blank" rel="noopener" data-i18n="factoryLink">Xaçmaz Şərab Zavodu haqqında</a>
+        </div>
+        <dl class="facts">
+          <div><dt data-i18n="fact1Num">2010</dt><dd data-i18n="fact1Text"></dd></div>
+          <div><dt data-i18n="fact2Num">2023</dt><dd data-i18n="fact2Text"></dd></div>
+          <div><dt data-i18n="fact3Num">15+</dt><dd data-i18n="fact3Text"></dd></div>
+          <div><dt data-i18n="fact4Num">14</dt><dd data-i18n="fact4Text"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+<!--HOME-END-->
+    <section class="order" aria-labelledby="order-title">
+      <div class="wrap">
+        <h2 id="order-title" data-i18n="orderTitle">Necə sifariş verilir</h2>
+        <ol class="steps">
+          <li><strong data-i18n="step1Title">Məhsulu seçin</strong><span data-i18n="step1Text"></span></li>
+          <li><strong data-i18n="step2Title">Çəkini seçin</strong><span data-i18n="step2Text"></span></li>
+          <li><strong data-i18n="step3Title">Bizə yazın və ya zəng edin</strong><span data-i18n="step3Text"></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <img class="contact-logo" src="/assets/logo-white.svg" alt="Azəri Dad" width="260" height="260">
+        <div>
+          <h2 id="contact-title" data-i18n="contactTitle">Bizimlə əlaqə</h2>
+          <p data-i18n="contactLead">Topdan sifariş və əməkdaşlıq üçün zəng edin və ya WhatsApp-da yazın.</p>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="tel:+994553256789" data-phone>
+              <span data-i18n="call">Zəng edin</span>
+              <span class="num" data-phone-text>+994 55 325 67 89</span>
+            </a>
+            <a class="btn btn-outline-light" href="https://wa.me/994553256789" data-whatsapp target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp-da yazın</a>
+          </div>
+          <p class="address" data-i18n="address">İstehsal: Xaçmaz Şərab Zavodu, Xaçmaz</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+<!--FOOTCATS-->
+    </div>
+    <div class="wrap footer-row">
+      <span>© <span data-year>2026</span> Azəri Dad</span>
+      <span data-i18n="footerNote">Mürəbbə və turşu, topdan satış, Azərbaycan</span>
+    </div>
+  </footer>
+
+  <a class="float-btn float-wa" href="https://wa.me/994553256789" data-whatsapp target="_blank" rel="noopener" aria-label="WhatsApp-da yazın" data-i18n-attr="aria-label:whatsapp">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9.1 7.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.1 1.6 1.9 2.2.6.4 1 .6 1.3.7.2.1.3 0 .5-.1l.6-.7c.2-.2.3-.2.6-.1l1.8.8c.3.1.4.2.4.4 0 .5-.2 1.2-.8 1.6-.6.4-1.4.6-2.4.3-1.6-.5-3.4-1.8-4.6-3.6-.9-1.3-1.1-2.5-.8-3.4.3-.9.9-1.2 1.2-1.2z"/></svg>
+  </a>
+  <a class="float-btn float-call" href="tel:+994553256789" data-phone aria-label="Zəng edin" data-i18n-attr="aria-label:call">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+  </a>
+
+  <!-- Məhsul pəncərəsi: kartın üzərinə basanda açılır -->
+  <dialog class="product-dialog" id="product" closedby="any" aria-labelledby="product-name">
+    <form method="dialog" class="dialog-close-form">
+      <button class="dialog-close" value="close" aria-label="Bağla" data-i18n-attr="aria-label:close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <div class="dialog-body">
+      <div class="dialog-media" data-dialog-media></div>
+      <div class="dialog-info">
+        <p class="dialog-cat" data-dialog-cat></p>
+        <h1 id="product-name" data-dialog-name></h1>
+        <p data-dialog-desc></p>
+        <fieldset class="sizes">
+          <legend data-i18n="sizesLabel">Çəki</legend>
+          <div class="size-options" data-sizes></div>
+        </fieldset>
+        <div class="dialog-actions">
+          <a class="btn btn-call" data-dialog-wa target="_blank" rel="noopener" data-i18n="orderWhatsapp" autofocus>WhatsApp-da sifariş verin</a>
+          <a class="btn btn-ghost" href="tel:+994553256789" data-phone data-i18n="call">Zəng edin</a>
+        </div>
+        <p class="dialog-more-row"><a class="dialog-more" data-dialog-more href="/" data-i18n="moreInfo">Məhsul səhifəsi</a></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
