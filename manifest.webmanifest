@@ -1,0 +1,12 @@
+{
+  "name": "Azəri Dad",
+  "short_name": "Azəri Dad",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f5f7f1",
+  "theme_color": "#1f9d48",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/logo-mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
