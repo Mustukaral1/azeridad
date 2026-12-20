@@ -347,10 +347,15 @@ function setupContacts() {
 // Hero fonu: iki şəkil arasında yavaş keçid. Hərəkət azaldılıbsa dəyişmir.
 (function rotateHero() {
   const hero = document.querySelector(".hero");
-  if (!hero || !hero.querySelector(".hero-bg-next")) return;
+  const next = hero ? [...hero.querySelectorAll(".hero-bg-next")] : [];
+  if (!next.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // 0 = birinci şəkil; 1..n = növbəti şəkillər birinin üstünə çıxır
+  let i = 0;
   setInterval(() => {
-    if (!document.hidden) hero.classList.toggle("is-alt");
+    if (document.hidden) return;
+    i = (i + 1) % (next.length + 1);
+    next.forEach((img, k) => img.classList.toggle("is-on", k + 1 === i));
   }, 12000);
 })();
 setupContacts();

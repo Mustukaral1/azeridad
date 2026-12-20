@@ -149,9 +149,9 @@ a { color: var(--green-dark); }
   object-fit: cover; object-position: 70% center;
   transition: opacity 2.5s ease-in-out;
 }
-/* İkinci şəkil yavaş-yavaş görünür/itir (main.js 12 saniyədən bir dəyişir) */
+/* Növbəti şəkillər yavaş-yavaş görünür/itir (main.js 12 saniyədən bir dəyişir) */
 .hero-bg-next { opacity: 0; }
-.hero.is-alt .hero-bg-next { opacity: 1; }
+.hero-bg-next.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-bg { transition: none; } }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
